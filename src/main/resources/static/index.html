@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestão 3D Pro</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+</head>
+<body class="container">
+<h1>Painel de Gestão 3D</h1>
+
+<details>
+    <summary>📦 Cadastrar Material / Impressora</summary>
+    <div class="grid">
+        <article>
+            <h5>Novo Material</h5>
+            <input type="text" id="matNome" placeholder="Nome (Ex: PLA)">
+            <input type="number" id="matPreco" placeholder="Preço/Kg">
+            <button onclick="salvarMaterial()">Salvar Material</button>
+        </article>
+        <article>
+            <h5>Nova Impressora</h5>
+            <input type="text" id="impNome" placeholder="Nome (Ex: Ender 3)">
+            <input type="number" id="impPotencia" placeholder="Watts">
+            <button onclick="salvarImpressora()">Salvar Impressora</button>
+        </article>
+        <article>
+            <h5>Novo Custo</h5>
+            <input type="text" id="cusNome" placeholder="Nome (Ex: 2023)">
+            <input type="number" id="cusKwh" placeholder="KWh R$">
+            <input type="number" id="cusPerda" placeholder="Perda %">
+            <input type="number" id="cusAcabamento" placeholder="Acabamento %">
+            <button onclick="salvarcusto()">Salvar Custo</button>
+        </article>
+    </div>
+</details>
+
+<hr>
+
+<article>
+    <h3>Novo Orçamento</h3>
+    <div class="grid">
+        <input type="text" id="pecaNome" placeholder="Nome da Peça">
+        <select id="selMaterial"><option>Carregando materiais...</option></select>
+        <select id="selImpressora"><option>Carregando impressoras...</option></select>
+        <select id="selCusto"><option>Carregando Custos...</option></select>
+    </div>
+    <div class="grid">
+        <input type="number" id="pecaPeso" placeholder="Peso (g)">
+        <input type="number" id="pecaTempo" placeholder="Tempo (min)">
+        <button onclick="calcularPeca()">Calcular e Salvar</button>
+    </div>
+</article>
+
+<h3>Histórico de Peças</h3>
+<figure>
+    <table id="tabelaPecas">
+        <thead>
+        <tr>
+            <th>Peça</th>
+            <th>Material</th>
+            <th>Peso (g)</th>
+            <th>Custo Total</th>
+            <th>Ação</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</figure>
+
+<script src="js/scripts.js"></script>
+</body>
+</html>
